@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>eTAD Reminder Workflow — Portfolio Demo (fictional data only)</title>
+<title>Timesheet Reminder Workflow — Portfolio Demo (fictional data only)</title>
 <style>
   :root{
     --navy:#243B55; --accent:#2E7D9A; --laccent:#E3F1F6;
@@ -62,9 +62,9 @@
 </style>
 </head>
 <body>
-<div class="mockup-banner">✅ PORTFOLIO DEMO — fictional names, company ("NovaWorks"), hours, emails, and identifiers only. Reconstructs the logic of a real recurring eTAD reminder workflow I built with a Copilot agent and Cowork. No real enterprise data is included.</div>
+<div class="mockup-banner">✅ PORTFOLIO DEMO — fictional names, company ("NovaWorks"), hours, emails, and identifiers only. Reconstructs the logic of a real recurring timesheet reminder workflow I built with a Copilot agent and Cowork. No real enterprise data is included.</div>
 <header>
-  <h1>⏱️ eTAD Reminder Workflow</h1>
+  <h1>⏱️ Timesheet Reminder Workflow</h1>
   <div class="sub">AI-assisted reminders with human review · employee vs. contractor two-track routing</div>
 </header>
 <nav>
@@ -80,10 +80,10 @@
   <section class="view active" id="view-overview">
     <h2 class="sectitle">How the workflow evolved</h2>
     <div class="tl">
-      <div class="t"><h4>Process discovery</h4><p>Observed how admins in two directorates handled reminders; synthesized one systematic process with defined targets and standing exceptions.</p></div>
-      <div class="t"><h4>Sept 2026 · Copilot agent</h4><p>Built a reminder agent that worked well and was shared with a peer admin for input.</p></div>
+      <div class="t"><h4>Process discovery</h4><p>Observed how admins in two departments handled reminders; synthesized one systematic process with defined targets and standing exceptions.</p></div>
+      <div class="t"><h4>Sept 2026 · Copilot agent</h4><p>Built a reminder agent that worked well and was shared with a fellow admin for input.</p></div>
       <div class="t"><h4>Oct 2026 · Cowork</h4><p>Advanced it in Cowork to generate individualized Outlook drafts and pull in response/status updates.</p></div>
-      <div class="t"><h4>Stakeholder-informed</h4><p>With an engineering-services manager and a peer admin, moved contractor handling to supervisors.</p></div>
+      <div class="t"><h4>Stakeholder-informed</h4><p>With a manager and a fellow admin, moved contractor handling to supervisors.</p></div>
     </div>
     <h2 class="sectitle">Current two-track logic</h2>
     <div class="steps">
@@ -99,7 +99,7 @@
   <!-- INPUT -->
   <section class="view" id="view-input">
     <h2 class="sectitle">Missing-Hours Report (fictional)</h2>
-    <p class="note">The recurring trigger: a monthly report of who still owes eTAD hours. Each person is flagged as Employee or Contractor and mapped to a supervisor.</p>
+    <p class="note">The recurring trigger: a monthly report of who still has missing timesheet hours. Each person is flagged as Employee or Contractor and mapped to a supervisor.</p>
     <table id="repTable"><thead><tr><th>Name</th><th>Type</th><th>Hours Missing</th><th>Supervisor</th></tr></thead><tbody></tbody></table>
   </section>
 
@@ -137,7 +137,7 @@
   </section>
 
 </main>
-<footer>Portfolio demo — fictional data only. HTML, CSS &amp; vanilla JavaScript. Demonstrates the logic of a real eTAD reminder workflow; contains no real enterprise data.</footer>
+<footer>Portfolio demo — fictional data only. HTML, CSS &amp; vanilla JavaScript. Demonstrates the logic of a real timesheet reminder workflow; contains no real enterprise data.</footer>
 <script>
 const REPORT = [
   {name:"Alvi, Dana",       type:"Employee",   hours:2.0, sup:"Knowles, Priya", supEmail:"knowlesp@novaworks.example", email:"alvid@novaworks.example"},
@@ -172,7 +172,7 @@ function prepDrafts(){
   // employee drafts (one each, CC supervisor)
   REPORT.filter(r=>r.type==="Employee").forEach(r=>{
     DRAFTS.push({to:r.name, toEmail:r.email, cc:r.sup, type:"Employee reminder",
-      body:"Hi "+r.name.split(",")[1].trim()+", our records show "+r.hours.toFixed(1)+" eTAD hours still outstanding. Please enter them by Friday. (Your supervisor "+r.sup+" is copied.)",
+      body:"Hi "+r.name.split(",")[1].trim()+", our records show "+r.hours.toFixed(1)+" timesheet hours still outstanding. Please enter them by Friday. (Your supervisor "+r.sup+" is copied.)",
       approved:false, status:"Draft"});
   });
   // contractor drafts grouped by supervisor
@@ -181,7 +181,7 @@ function prepDrafts(){
   Object.keys(sups).forEach(s=>{
     const list = sups[s].items.map(i=>i.name+" ("+i.hours.toFixed(1)+" hrs)").join("; ");
     DRAFTS.push({to:s, toEmail:sups[s].email, cc:"—", type:"Supervisor summary (contractors)",
-      body:"Hi "+s.split(",")[1].trim()+", the following contractors on your team have outstanding eTAD hours to review and handle: "+list+". (Contractors are not emailed directly.)",
+      body:"Hi "+s.split(",")[1].trim()+", the following contractors on your team have outstanding timesheet hours to review and handle: "+list+". (Contractors are not emailed directly.)",
       approved:false, status:"Draft"});
   });
   const area = document.getElementById("draftArea");

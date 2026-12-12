@@ -19,12 +19,12 @@ Each month, everyone under the required hours got the same group email. People d
 **Key idea:** AI prepares, a human decides.
 
 ## How It Evolved
-Observed how admins in two directorates ran reminders → built a Copilot agent → moved it to Cowork → redesigned contractor handling with an engineering-services manager and a peer admin.
+Observed how admins in two departments ran reminders → built a Copilot agent → moved it to Cowork → redesigned contractor handling with a manager and a fellow admin.
 
 ## Impact
 - Every reminder shows **exact hours**, so people know what to fix
 - **Removed duplicate emails** to contractors
-- **One documented process** across two directorates
+- **One documented process** across two departments
 
 ## Skills
 AI agent design · Prompt design · Human-in-the-loop automation · Process discovery · Stakeholder communication
